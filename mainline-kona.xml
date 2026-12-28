@@ -97,6 +97,7 @@
   <project path="device/mainline/qcom-common" name="android_device_mainline_qcom-common" groups="mainline,mainline_device_qcom" remote="MainlineKona" revision="lineage-24.0" />
   <project path="hardware/mainline/common" name="android_hardware_mainline_common" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
   <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="hardware/mainline/qcom-experimental" name="android_hardware_mainline_qcom-experimental" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
   <project path="external/linux-firmware-mainline" name="android_external_linux-firmware-mainline" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
   <project path="external/drm_hwcomposer-upstream" name="android_external_drm_hwcomposer-upstream" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
   <project path="external/minigbm-upstream" name="android_external_minigbm-upstream" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
