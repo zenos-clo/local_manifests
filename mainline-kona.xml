@@ -73,6 +73,9 @@
     <linkfile src="build.sh" dest="rom-build.sh" />
   </project>
 
+  <remove-project name="android_vendor_google_gms" />
+  <project path="vendor/google/gms" name="android_vendor_google_gms" remote="zenos-clo" clone-depth="1" />
+
   <remove-project name="proprietary_vendor_qcom_common" />
   <project path="vendor/qcom/common" name="proprietary_vendor_qcom_common" remote="zenos-clo" />
 
