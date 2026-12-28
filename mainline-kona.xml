@@ -59,6 +59,9 @@
   <remove-project name="platform/system/security" />
   <project path="system/security" name="android_system_security" remote="zenos-clo" />
 
+  <remove-project name="platform/external/webrtc" />
+  <project path="external/webrtc" name="android_external_webrtc" remote="zenos-clo" />
+
   <remove-project name="platform/system/sepolicy" />
   <project path="system/sepolicy" name="android_system_sepolicy" remote="zenos-clo" />
 
