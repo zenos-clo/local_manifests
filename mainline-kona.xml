@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Remotes -->
+  <remote name="lineage"
+          fetch="https://github.com/LineageOS"
+          revision="lineage-24.0" />
+
+  <remote name="Mainline"
+          fetch="https://github.com/me-cafebabe-aosp-mainline"
+          revision="lineage-24.0" />
+
+  <remote name="MainlineKona"
+          fetch="https://github.com/mainline-kona"
+          revision="lineage-24.0" />
+
+  <remote name="zenzer0s"
+          fetch="https://github.com/zenzer0s" />
+
+  <remote name="OplusKona"
+          fetch="https://github.com/oplus-kona" />
+
+  <remote name="zenos-clo"
+          fetch="https://github.com/zenos-clo"
+          revision="calcite" />
+
+  <!-- OnePlus 8T (kebab) Mainline Device, Firmware, RIL, and Kernel -->
+  <project path="device/oneplus/kebab_mainline" name="android_device_oneplus_kebab_mainline" groups="mainline,kebab" remote="MainlineKona" revision="arc">
+    <linkfile src="configs/sm8850_os_pickup.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <linkfile src="configs/sm8850_os_pickup.mk" dest="hardware/qcom-caf/sm8850/Android.mk" />
+  </project>
+  <project path="device/oneplus/kebab_mainline-firmware" name="android_device_oneplus_kebab_mainline-firmware" groups="mainline,kebab" remote="MainlineKona" revision="main" />
+  <project path="hardware/mainline/kona-ril" name="android_hardware_mainline_kona-ril" groups="mainline,kebab" remote="MainlineKona" revision="empty" />
+  <project path="hardware/oplus" name="android_hardware_oplus" groups="mainline,kebab" remote="OplusKona" revision="arc" />
+  <project path="kernel/oneplus/sm8250" name="mainline-kona" groups="mainline,kebab" remote="zenzer0s" revision="android17-6.18-lts-8t" />
+  <project path="vendor/qcom/opensource/camera-kernel" name="android_vendor_qcom_opensource_camera-kernel" groups="mainline,kebab" remote="MainlineKona" revision="kebab-6.18" />
+
+  <!-- Patched AOSPA / QCOM Repositories (zenos-clo org) -->
+  <remove-project name="AOSPA/android_bionic" />
+  <project path="bionic" name="android_bionic" remote="zenos-clo" />
+
+  <remove-project name="platform/external/bouncycastle" />
+  <project path="external/bouncycastle" name="android_external_bouncycastle" remote="zenos-clo" />
+
+  <remove-project name="platform/external/rust/crates/openssl" />
+  <project path="external/rust/crates/openssl" name="android_external_rust_crates_openssl" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_packages_services_Telecomm" />
+  <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_system_core" />
+  <project path="system/core" name="android_system_core" remote="zenos-clo" />
+
+  <remove-project name="platform/system/security" />
+  <project path="system/security" name="android_system_security" remote="zenos-clo" />
+
+  <remove-project name="platform/system/sepolicy" />
+  <project path="system/sepolicy" name="android_system_sepolicy" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_bootable_recovery" />
+  <project path="bootable/recovery" name="android_bootable_recovery" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_vendor_qcom-opensource_power" />
+  <project path="vendor/qcom/opensource/power" name="android_vendor_qcom-opensource_power" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_vendor_aospa" />
+  <project path="vendor/aospa" name="android_vendor_aospa" remote="zenos-clo">
+    <linkfile src="build.sh" dest="rom-build.sh" />
+  </project>
+
+  <remove-project name="proprietary_vendor_qcom_common" />
+  <project path="vendor/qcom/common" name="proprietary_vendor_qcom_common" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_hardware_lineage_compat" />
+  <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_vendor_qcom_opensource_commonsys-intf_display" />
+  <project path="vendor/qcom/opensource/commonsys-intf/display" name="android_vendor_qcom_opensource_commonsys-intf_display" remote="zenos-clo" />
+
+  <remove-project name="AOSPA/android_kernel_build" />
+  <project path="device/qcom/kernelscripts" name="android_kernel_build" remote="zenos-clo">
+    <linkfile dest="vendor/qcom/build/tasks/kernel_definitions.mk" src="kernel_definitions.mk" />
+  </project>
+
+  <!-- Patched Mainline & CLO Repositories (mainline-kona org) -->
+  <project path="device/mainline/qcom-common" name="android_device_mainline_qcom-common" groups="mainline,mainline_device_qcom" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="hardware/mainline/common" name="android_hardware_mainline_common" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="external/linux-firmware-mainline" name="android_external_linux-firmware-mainline" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="external/drm_hwcomposer-upstream" name="android_external_drm_hwcomposer-upstream" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="external/minigbm-upstream" name="android_external_minigbm-upstream" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="external/mesa" name="android_external_mesa" groups="mainline" remote="MainlineKona" revision="lineage-24.0" />
+  <project path="external/qcomtee" name="android_external_qcomtee" groups="mainline,kebab" remote="MainlineKona" revision="main" />
+  <project path="external/mainline-hw-deps/libssc" name="android_external_libssc" groups="mainline,mainline_external" remote="MainlineKona" revision="main" />
+
+  <remove-project name="platform/hardware/qcom/bootctrl" />
+  <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom_bootctrl" groups="qcom,kaanapali-vendor" remote="MainlineKona" revision="lineage-24.0-caf" />
+
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lineage" revision="lineage-24.0" />
+
+  <remove-project name="platform/packages/modules/ImsMedia" />
+  <project path="packages/modules/ImsMedia" name="android_packages_modules_ImsMedia" groups="pdk" remote="MainlineKona" revision="lineage-24.0" />
+
+  <remove-project name="platform/external/v4l2_codec2" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" groups="pdk" remote="MainlineKona" revision="lineage-24.0" />
+
+  <project path="hardware/qcom-caf/sm8850/display/core" name="android_vendor_qcom_opensource_display-core" groups="qcom" remote="lineage" revision="lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/display/hal" name="android_hardware_qcom_display" groups="qcom" remote="MainlineKona" revision="lineage-24.0-caf-sm8850" />
+  <project path="hardware/qcom-caf/sm8850/display/intf" name="android_vendor_qcom_opensource_display-intf" groups="qcom" remote="lineage" revision="lineage-24.0-caf-sm8850" />
+
+  <!-- LineageOS dependencies needed by power-libperfmgr and open AOSP IMS -->
+  <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="lineage" revision="lineage-24.0" />
+  <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="lineage" revision="lineage-24.0" />
+  <project path="hardware/lineage/generic-ims" name="android_hardware_lineage_generic-ims" remote="lineage" revision="lineage-24.0" />
+
+  <!-- Upstream Mainline Common (me-cafebabe-aosp-mainline) -->
+  <project path="device/mainline/common" name="android_device_mainline_common" groups="mainline" remote="Mainline" />
+  <project path="vendor/mainline" name="android_vendor_mainline" groups="mainline" remote="Mainline" />
+  <project path="kernel/mainline/configs" name="android_kernel_mainline_configs" groups="mainline" remote="Mainline" />
+  <project path="hardware/sony/timekeep" name="android_hardware_sony_timekeep" groups="mainline,mainline_device_qcom" remote="Mainline" />
+  <project path="packages/apps/DisplayModes" name="android_packages_apps_DisplayModes" groups="mainline" remote="Mainline" />
+  <project path="tools/selogger" name="android_tools_selogger" groups="mainline" remote="Mainline" />
+
+  <!-- Upstream Mainline HAL & Graphics Dependencies -->
+  <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" groups="mainline" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
+  <project path="external/libdisplay-info-upstream" name="android_external_libdisplay-info-upstream" groups="mainline" remote="Mainline" />
+  <project path="external/libdrm-upstream" name="android_external_libdrm-upstream" groups="mainline" remote="Mainline" />
+  <project path="prebuilts/mesa-build-dep" name="android_prebuilts_mesa-build-dep" groups="mainline" remote="Mainline" />
+  <project path="external/libqrencode" name="android_external_libqrencode" groups="mainline,mainline_external" remote="Mainline" revision="master" />
+
+  <!-- Upstream Mainline Hardware Component Dependencies -->
+  <project path="external/mainline-hw-deps/alsa-lib" name="android_external_alsa-lib" groups="mainline,mainline_external" remote="Mainline" revision="lineage-24.0" />
+  <project path="external/mainline-hw-deps/alsa-ucm-conf" name="android_external_alsa-ucm-conf" groups="mainline,mainline_external" remote="Mainline" revision="lineage-24.0" />
+  <project path="external/mainline-hw-deps/glib" name="android_external_glib" groups="mainline,mainline_external" remote="Mainline" revision="main" />
+  <project path="external/mainline-hw-deps/libqmi" name="android_external_libqmi" groups="mainline,mainline_external" remote="Mainline" revision="main" />
+  <project path="external/mainline-hw-deps/libqrtr-glib" name="android_external_libqrtr-glib" groups="mainline,mainline_external" remote="Mainline" revision="main" />
+  <project path="external/mainline-hw-deps/protobuf-c" name="android_external_protobuf-c" groups="mainline,mainline_external" remote="Mainline" revision="master" />
+</manifest>
